@@ -518,3 +518,58 @@ footer p {
         font-size: 34px;
     }
 }
+
+/* FINAL TRANSPARENT PORTRAIT FIX */
+
+.hero-image {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    min-width: 0;
+    overflow: visible;
+}
+
+.image-glow {
+    position: absolute;
+    width: 75%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #8b5cf6, #38bdf8);
+    filter: blur(100px);
+    opacity: 0.4;
+    z-index: 0;
+}
+
+.profile-photo {
+    position: relative;
+    z-index: 2;
+    display: block;
+    width: 100%;
+    max-width: 520px;
+    height: auto;
+    object-fit: contain;
+
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    background: transparent;
+
+    filter: drop-shadow(
+        0 0 25px rgba(56, 189, 248, 0.25)
+    );
+}
+
+.image-label {
+    z-index: 3;
+}
+
+@media (max-width: 850px) {
+    .hero-image {
+        justify-content: center;
+    }
+
+    .profile-photo {
+        max-width: 400px;
+    }
+}
