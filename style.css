@@ -573,3 +573,77 @@ footer p {
         max-width: 400px;
     }
 }
+
+/* =================================
+   HERO IMAGE BOTTOM ALIGNMENT FIX
+================================= */
+
+.hero {
+    align-items: end;
+}
+
+.hero-content {
+    align-self: end;
+    padding-bottom: 0;
+}
+
+.hero-image {
+    align-self: end;
+    height: min(68vh, 560px);
+    min-height: 400px;
+
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+
+    position: relative;
+    overflow: visible;
+}
+
+.profile-photo {
+    width: auto;
+    height: 100%;
+    max-width: 100%;
+    max-height: 100%;
+
+    object-fit: contain;
+    object-position: bottom center;
+
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+.image-glow {
+    position: absolute;
+    bottom: 10%;
+    z-index: 0;
+}
+
+.image-label {
+    bottom: 20px;
+    z-index: 3;
+}
+
+/* MOBILE ALIGNMENT */
+
+@media (max-width: 850px) {
+    .hero {
+        align-items: center;
+    }
+
+    .hero-content {
+        align-self: auto;
+    }
+
+    .hero-image {
+        height: 480px;
+        min-height: 0;
+        align-self: center;
+    }
+
+    .profile-photo {
+        height: 100%;
+        width: auto;
+    }
+}
