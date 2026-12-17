@@ -1,0 +1,248 @@
+
+/* =================================
+   NETWORK SECURITY E-PORTFOLIO
+   Modern Tech Theme
+================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --background: #080914;
+    --surface: #111326;
+    --primary: #8b5cf6;
+    --secondary: #38bdf8;
+    --text: #f8fafc;
+    --muted: #a1a1b5;
+    --border: rgba(139, 92, 246, 0.2);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: var(--background);
+    color: var(--text);
+    line-height: 1.7;
+}
+
+/* NAVIGATION */
+
+header {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+    background: rgba(8, 9, 20, 0.85);
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid var(--border);
+}
+
+.navbar {
+    max-width: 1200px;
+    margin: auto;
+    padding: 18px 30px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    color: white;
+    font-size: 30px;
+    font-weight: 800;
+    text-decoration: none;
+}
+
+.logo span {
+    color: var(--primary);
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 25px;
+}
+
+.nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    color: var(--secondary);
+}
+
+/* HERO SECTION */
+
+.hero {
+    min-height: 100vh;
+    padding: 150px 25px 100px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background:
+        radial-gradient(ellipse at 20% 30%,
+        rgba(139, 92, 246, 0.2), transparent 45%),
+        radial-gradient(ellipse at 80% 70%,
+        rgba(56, 189, 248, 0.15), transparent 45%),
+        var(--background);
+}
+
+.subtitle {
+    color: var(--secondary);
+    font-size: 13px;
+    letter-spacing: 4px;
+    font-weight: 700;
+    margin-bottom: 25px;
+}
+
+.hero h1 {
+    font-size: clamp(40px, 8vw, 85px);
+    line-height: 1.15;
+    font-weight: 800;
+    letter-spacing: -3px;
+}
+
+.hero h1 span {
+    background: linear-gradient(
+        90deg,
+        #8b5cf6,
+        #38bdf8
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.hero > p:not(.subtitle) {
+    color: var(--muted);
+    max-width: 600px;
+    margin: 25px 0;
+    font-size: 16px;
+}
+
+/* BUTTON */
+
+.btn {
+    display: inline-block;
+    padding: 14px 30px;
+    margin-top: 15px;
+    background: linear-gradient(
+        90deg,
+        var(--primary),
+        #6366f1
+    );
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: 700;
+    transition: 0.3s;
+    box-shadow: 0 0 25px rgba(139, 92, 246, 0.25);
+}
+
+.btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 0 35px rgba(139, 92, 246, 0.5);
+}
+
+/* CONTENT SECTIONS */
+
+section:not(.hero) {
+    max-width: 1100px;
+    margin: auto;
+    padding: 100px 30px;
+    min-height: 250px;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+
+section h2 {
+    font-size: clamp(25px, 4vw, 36px);
+    margin-bottom: 15px;
+    background: linear-gradient(
+        90deg,
+        #ffffff,
+        #8b5cf6
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+section:not(.hero) p {
+    color: var(--muted);
+}
+
+/* FOOTER */
+
+footer {
+    padding: 35px 20px;
+    text-align: center;
+    background: #0d0e1d;
+    border-top: 1px solid var(--border);
+}
+
+footer p {
+    color: var(--muted);
+    font-size: 13px;
+    margin: 5px;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 850px) {
+    .navbar {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .nav-links {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 12px 18px;
+    }
+
+    .nav-links a {
+        font-size: 11px;
+    }
+
+    .hero {
+        padding-top: 180px;
+    }
+
+    .hero h1 {
+        letter-spacing: -1px;
+    }
+
+    section:not(.hero) {
+        padding: 70px 22px;
+    }
+}
+
+@media (max-width: 480px) {
+    .navbar {
+        padding: 12px;
+    }
+
+    .nav-links {
+        gap: 10px;
+    }
+
+    .hero h1 {
+        font-size: 38px;
+    }
+
+    .subtitle {
+        font-size: 10px;
+        letter-spacing: 2px;
+    }
+}
