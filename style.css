@@ -1,19 +1,16 @@
 
-/* ==========================================
-   ZUHAIRI - NETWORK SECURITY E-PORTFOLIO
-   Complete Modern Purple Cybersecurity Theme
-========================================== */
-
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
 
-/* 1. GLOBAL SETTINGS */
+/* ============================
+   GLOBAL
+============================ */
 
 :root {
     --background: #090615;
     --surface: #130B24;
     --primary: #8B5CF6;
-    --secondary: #A855F7;
-    --accent: #C084FC;
+    --purple: #A855F7;
+    --lavender: #C084FC;
     --blue: #38BDF8;
     --text: #FAF7FF;
     --muted: #B9A9D0;
@@ -35,11 +32,9 @@ body {
     overflow-x: hidden;
 }
 
-html {
-    scroll-padding-top: 100px;
-}
-
-/* 2. NAVIGATION */
+/* ============================
+   NAVIGATION
+============================ */
 
 header {
     position: fixed;
@@ -47,10 +42,8 @@ header {
     left: 0;
     width: 100%;
     z-index: 1000;
-
-    background: rgba(9, 6, 21, 0.94);
+    background: rgba(9, 6, 21, 0.95);
     backdrop-filter: blur(18px);
-
     border-bottom: 1px solid var(--border);
 }
 
@@ -58,10 +51,9 @@ header {
     max-width: 1500px;
     margin: auto;
     padding: 18px 8%;
-
     display: flex;
-    align-items: center;
     justify-content: space-between;
+    align-items: center;
 }
 
 .logo {
@@ -77,7 +69,6 @@ header {
 
 .nav-links {
     display: flex;
-    align-items: center;
     list-style: none;
     gap: 28px;
 }
@@ -92,15 +83,16 @@ header {
 
 .nav-links a:hover,
 .nav-links a.active {
-    color: var(--accent);
+    color: var(--lavender);
 }
 
-/* 3. HERO SECTION */
+/* ============================
+   HERO LAYOUT
+============================ */
 
 .hero {
     min-height: 100vh;
-
-    padding: 140px 8% 65px;
+    padding: 135px 8% 60px;
 
     display: grid;
     grid-template-columns: 1.1fr 0.9fr;
@@ -110,21 +102,21 @@ header {
     background:
         radial-gradient(
             ellipse at 15% 35%,
-            rgba(88, 28, 135, 0.24),
+            rgba(88, 28, 135, 0.25),
             transparent 50%
         ),
         #090615;
 }
 
-/* 4. LEFT CONTENT */
+/* ============================
+   LEFT CONTENT
+============================ */
 
 .hero-content {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-
     min-width: 0;
-    min-height: 0;
 }
 
 .subtitle {
@@ -149,7 +141,6 @@ header {
         #C084FC,
         #38BDF8
     );
-
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
@@ -162,7 +153,9 @@ header {
     margin: 28px 0;
 }
 
-/* 5. BUTTONS */
+/* ============================
+   BUTTONS
+============================ */
 
 .hero-buttons {
     display: flex;
@@ -174,23 +167,17 @@ header {
 .btn {
     display: inline-block;
     padding: 15px 30px;
-
     background: linear-gradient(
         120deg,
         #7C3AED,
         #A855F7
     );
-
     color: white;
     text-decoration: none;
     font-size: 15px;
     font-weight: 700;
-
     border-radius: 9px;
-    border: 1px solid transparent;
-
     box-shadow: 0 0 25px rgba(139, 92, 246, 0.3);
-
     transition: 0.3s;
 }
 
@@ -205,43 +192,36 @@ header {
     box-shadow: none;
 }
 
-.btn-outline:hover {
-    background: rgba(139, 92, 246, 0.15);
-}
-
-/* 6. STATUS TEXT */
+/* ============================
+   STATUS
+============================ */
 
 .hero-status {
     margin-top: auto;
     padding-top: 30px;
-
     color: var(--muted);
     font-size: 13px;
 }
 
 .status-dot {
     display: inline-block;
-
     width: 10px;
     height: 10px;
-
     margin-right: 10px;
-
     background: #22C55E;
     border-radius: 50%;
-
     box-shadow: 0 0 14px #22C55E;
 }
 
-/* 7. RIGHT IMAGE PANEL */
+/* ============================
+   RIGHT IMAGE PANEL
+============================ */
 
 .hero-image {
     position: relative;
-
     width: 100%;
     height: 100%;
     min-height: 0;
-    min-width: 0;
 
     display: flex;
     justify-content: center;
@@ -252,27 +232,25 @@ header {
     background:
         radial-gradient(
             ellipse at 50% 55%,
-            rgba(124, 58, 237, 0.36),
-            rgba(56, 189, 248, 0.18) 50%,
+            rgba(124, 58, 237, 0.40),
+            rgba(56, 189, 248, 0.20) 55%,
             transparent 85%
         );
 }
 
-/* Purple and blue glow */
+/* PURPLE GLOW */
 
 .image-glow {
     position: absolute;
     inset: 0;
-
     width: 100%;
     height: 100%;
-
     border-radius: 50%;
 
     background: radial-gradient(
         circle,
         rgba(168, 85, 247, 0.35),
-        rgba(56, 189, 248, 0.12),
+        rgba(56, 189, 248, 0.15),
         transparent 75%
     );
 
@@ -280,7 +258,7 @@ header {
     z-index: 0;
 }
 
-/* Portrait */
+/* PORTRAIT IMAGE */
 
 .profile-photo {
     position: relative;
@@ -297,23 +275,25 @@ header {
     object-fit: contain;
     object-position: center bottom;
 
+    /* Enlarge portrait to reduce transparent top space */
+    transform: scale(1.30);
+    transform-origin: center bottom;
+
     border: none;
     border-radius: 0;
     box-shadow: none;
-
     background: transparent;
 
     filter: drop-shadow(
-        0 0 25px rgba(168, 85, 247, 0.22)
+        0 0 25px rgba(168, 85, 247, 0.25)
     );
 }
 
-/* Image information label */
+/* IMAGE LABEL */
 
 .image-label {
     position: absolute;
     z-index: 3;
-
     bottom: 20px;
     left: 15px;
 
@@ -331,7 +311,7 @@ header {
 }
 
 .image-label span {
-    color: var(--accent);
+    color: var(--lavender);
     font-size: 10px;
     letter-spacing: 2px;
 }
@@ -341,31 +321,27 @@ header {
     font-size: 12px;
 }
 
-/* 8. GENERAL CONTENT SECTIONS */
+/* ============================
+   OTHER SECTIONS
+============================ */
 
 section:not(.hero) {
     max-width: 1150px;
     margin: auto;
-
     padding: 100px 30px;
-
     min-height: 250px;
-
     border-bottom: 1px solid rgba(168, 85, 247, 0.15);
-
-    scroll-margin-top: 90px;
+    scroll-margin-top: 100px;
 }
 
 section h2 {
     font-size: clamp(26px, 4vw, 38px);
     margin-bottom: 18px;
-
     background: linear-gradient(
         90deg,
         white,
         #C084FC
     );
-
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
@@ -375,13 +351,13 @@ section:not(.hero) p {
     color: var(--muted);
 }
 
-/* 9. FOOTER */
+/* ============================
+   FOOTER
+============================ */
 
 footer {
     padding: 35px 20px;
-
     text-align: center;
-
     background: #0D0719;
     border-top: 1px solid var(--border);
 }
@@ -392,15 +368,14 @@ footer p {
     margin: 5px;
 }
 
-/* 10. SCROLL ANIMATIONS */
+/* ============================
+   SCROLL ANIMATION
+============================ */
 
 .reveal {
     opacity: 0;
     transform: translateY(25px);
-
-    transition:
-        opacity 0.7s ease,
-        transform 0.7s ease;
+    transition: opacity 0.7s ease, transform 0.7s ease;
 }
 
 .reveal.visible {
@@ -408,7 +383,9 @@ footer p {
     transform: translateY(0);
 }
 
-/* 11. TABLET AND MOBILE */
+/* ============================
+   TABLET
+============================ */
 
 @media (max-width: 850px) {
 
@@ -430,9 +407,7 @@ footer p {
 
     .hero {
         min-height: auto;
-
         padding: 175px 6% 65px;
-
         grid-template-columns: 1fr;
         gap: 45px;
     }
@@ -467,7 +442,7 @@ footer p {
     .profile-photo {
         width: 100%;
         height: 100%;
-        object-fit: contain;
+        transform: scale(1.1);
     }
 
     .image-label {
@@ -481,7 +456,9 @@ footer p {
     }
 }
 
-/* 12. SMALL MOBILE */
+/* ============================
+   SMALL MOBILE
+============================ */
 
 @media (max-width: 480px) {
 
@@ -521,7 +498,9 @@ footer p {
     }
 }
 
-/* 13. ACCESSIBILITY */
+/* ============================
+   ACCESSIBILITY
+============================ */
 
 ::selection {
     background: #7C3AED;
@@ -529,7 +508,6 @@ footer p {
 }
 
 @media (prefers-reduced-motion: reduce) {
-
     *,
     *::before,
     *::after {
